@@ -1,0 +1,89 @@
+:root {
+    --amber: #c0934c;
+    --amber-bright: #e0b066;
+    --amber-dim: #6e5430;
+    --amber-info: #ac8038;
+    --green: #82b05a;
+    --background: #15100a;
+}
+
+* {
+    margin: 0;
+}
+
+/* keyframes */
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    51% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+body {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+
+    background-color: var(--background);
+
+    min-height: 100vh;
+    gap: 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cursor {
+    animation-name: blink;
+    animation-duration: 600ms;
+    animation-iteration-count: infinite;
+}
+
+.info {
+    padding: 16px;
+    gap: 4px;
+
+    border: 2px solid var(--amber-dim);
+    border-radius: 8px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    color: var(--amber-bright);
+}
+
+.role {
+    color: var(--amber-dim);
+}
+
+.stack,
+.focus,
+.status {
+    color: var(--amber-info);
+}
+
+.stack_text,
+.focus_text {
+    color: var(--amber);
+}
+
+.github_url,
+.status_text {
+    color: var(--green)
+}
