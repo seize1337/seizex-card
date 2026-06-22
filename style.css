@@ -108,27 +108,46 @@ body {
 .github_url {
     width: fit-content;
     margin: 4px auto 0;
-    padding: 2px 6px;
+    padding: 2px 0;
 
-    border: 1px solid rgba(130, 176, 90, 0.35);
+    border: 0;
     border-radius: 4px;
+
+    display: inline-flex;
+    gap: 4px;
 
     text-decoration: none;
     text-shadow: 0 0 8px rgba(130, 176, 90, 0.25);
 
     transition:
         color 160ms ease,
-        border-color 160ms ease,
-        box-shadow 160ms ease,
         text-shadow 160ms ease;
+}
+
+.github_url::before {
+    content: "[";
+}
+
+.github_url::after {
+    content: "]";
+}
+
+.github_url::before,
+.github_url::after {
+    color: rgba(130, 176, 90, 0.74);
 }
 
 .github_url:hover,
 .github_url:focus-visible {
     color: var(--amber-bright);
-    border-color: var(--amber);
-    box-shadow: 0 0 14px rgba(192, 147, 76, 0.16);
     text-shadow: 0 0 10px rgba(224, 176, 102, 0.36);
+}
+
+.github_url:hover::before,
+.github_url:hover::after,
+.github_url:focus-visible::before,
+.github_url:focus-visible::after {
+    color: rgba(224, 176, 102, 0.74);
 }
 
 .github_url:focus-visible {
